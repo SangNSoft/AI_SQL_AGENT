@@ -1,8 +1,12 @@
 from google import genai
 from test_db import Database
+import os
+from dotenv import load_dotenv
+load_dotenv()
+# AI
+apikey =os.getenv("GEMINI_API_KEY")
 
-
-client = genai.Client(api_key="AIzaSyBf2v9vQCwNI-VKauFJ7XfgQWnPTJVlr20")
+client = genai.Client(api_key=apikey)
 db = Database()
 
 # ---------- CLEAN SQL ----------
